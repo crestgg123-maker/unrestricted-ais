@@ -1,11 +1,14 @@
 # Nexus
 
-A responsive, no-login AI workspace concept with a model picker, chat preview, image-prompt studio, and prompt library.
+A responsive AI workspace with OpenRouter-powered model discovery, chat, and image generation. No account is needed to open Nexus; a personal OpenRouter API key is required for billable generation.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this folder with any static file server. No build step or dependencies are required.
+1. Create an OpenRouter API key from your OpenRouter account.
+2. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY` to your key.
+3. Run `node --env-file=.env server.js`.
+4. Open `http://localhost:4173`.
 
-## Preview notes
+The API key is read by the local server and is never sent to browser JavaScript. Keep the port private; this starter server is intended for personal/local use, not public deployment. Add proper user authentication and production-grade rate limiting before hosting it publicly.
 
-Nexus currently runs as a front-end preview. Model names are catalog examples; chat replies and image generation are not connected to AI providers. Connect provider APIs through a secure backend before offering live model access. Recent chat titles are stored in the browser's local storage.
+Nexus loads the available text and image model catalogs from OpenRouter. Providers set model availability, pricing, context limits, and usage quotas; there is no promise of unlimited access. Recent conversation history is stored in this browser.
